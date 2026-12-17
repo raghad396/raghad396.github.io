@@ -183,7 +183,7 @@ const projects=[
  s:'A fun side project: a chatbot app where you can talk with Rick Sanchez by text or by voice, and he answers in his own style.',
  problem:'Most chatbots sound the same. I wanted to see if an AI could really feel like talking to a favourite character, not to a generic assistant.',
  built:['A chatbot app for talking with Rick','Chat and voice: type to him or talk to him','An AI model trained on 1,853 example conversations so he stays in character','Built on a small model (TinyLlama) that runs on modest hardware'],
- tech:['Python','Hugging Face','TinyLlama','QLoRA'],gh:'https://github.com/raghad396/rick-sanchez-llm-voice-clone'},
+ tech:['Python','Hugging Face','TinyLlama','QLoRA'],gh:'https://github.com/raghad396/rick-sanchez-llm-voice-clone',demo:'https://huggingface.co/spaces/raghadabusnayma/rick-chatbot'},
 {id:'vacuum',art:'hkGrid',kind:'AI · Experiment',cat:'AI',
  t:'Self-learning cleaning robot',
  s:'A simulated vacuum robot that learns how to clean through reinforcement learning.',
@@ -199,7 +199,7 @@ const projects=[
 ];
 
 /* ---------- render ---------- */
-const pcard=p=>`<a class="pc" href="#p-${p.id}"><div class="art">${art[p.art]()}</div><div class="body"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><span class="more">See how it works →</span></div></a>`;
+const pcard=p=>`<a class="pc" href="#p-${p.id}"><div class="art">${art[p.art]()}</div><div class="body"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p>${p.demo?`<span class="live">● Live demo</span>`:''}<span class="more">See how it works →</span></div></a>`;
 
 $('svcHome').innerHTML=services.map(s=>`<a href="#services">${ic[s.i]}<h3>${esc(s.t)}</h3><p>${esc(s.s)}</p></a>`).join('')+`<a href="#contact"><svg viewBox="0 0 48 48" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round"><path d="M24 6v36M6 24h36"/></svg><h3>Anything else you need</h3><p style="color:#c3cad0">Not on this list? If it can be built with code, I can build it. Tell me your idea.</p></a>`;
 
@@ -218,7 +218,7 @@ $('svcList').innerHTML=services.map(s=>{const ex=s.ex.map(id=>projects.find(p=>p
 const drawDetail=id=>{
  const i=projects.findIndex(p=>p.id==id);if(i<0)return false;
  const p=projects[i],n=projects[(i+1)%projects.length];
- const link=p.gh?`<a class="btn" href="${esc(p.gh)}">View code on GitHub</a>`:`<span class="note">Private client project · demo available on request</span>`;
+ const link=(p.demo?`<a class="btn demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Try the live demo ↗</a>`:'')+(p.gh?`<a class="btn" href="${esc(p.gh)}">View code on GitHub</a>`:`<span class="note">Private client project · demo available on request</span>`);
  $('detail').innerHTML=`<a class="back" href="#projects">← All projects</a>
  <div class="dhero"><div class="art">${art[p.vid||p.art]()}</div><div><div class="kind">${esc(p.kind)}</div><h1>${esc(p.t)}</h1><p>${esc(p.s)}</p>${chips(p.tech)}</div></div>
  <div class="dgrid"><section><h3>The problem</h3><p>${esc(p.problem)}</p></section><section><h3>What I built</h3><ul>${p.built.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section></div>
